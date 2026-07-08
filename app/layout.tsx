@@ -107,7 +107,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 postalCode: '680664',
                 addressCountry: 'IN',
               },
-              geo: { '@type': 'GeoCoordinates', latitude: 10.2336, longitude: 76.1953 },
+              geo: { '@type': 'GeoCoordinates', latitude: 10.228724, longitude: 76.1988517 },
+              hasMap: 'https://maps.app.goo.gl/oyknczr5peabXHdz5',
               openingHoursSpecification: [
                 {
                   '@type': 'OpeningHoursSpecification',

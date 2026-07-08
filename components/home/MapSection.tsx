@@ -16,7 +16,7 @@ export function MapSection() {
         >
           <div className="relative">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3921.7!2d76.19!3d10.23!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sKodungallur!5e0!3m2!1sen!2sin!4v1"
+              src="https://maps.google.com/maps?q=10.228724,76.1988517&z=17&hl=en&output=embed"
               className="w-full h-[400px] md:h-[460px]"
               style={{ border: 0 }}
               allowFullScreen
@@ -42,7 +42,7 @@ export function MapSection() {
                 Behind Panikers Hospital, Bypass Road, Kodungallur, Thrissur, Kerala 680664
               </p>
               <a
-                href="https://maps.google.com/?q=Kodungallur+Kerala"
+                href="https://www.google.com/maps/dir/?api=1&destination=10.228724,76.1988517"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary btn-sm w-full"
