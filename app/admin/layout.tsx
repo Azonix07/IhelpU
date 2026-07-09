@@ -9,7 +9,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <div className="container-x py-8">
       <div className="flex flex-col lg:flex-row gap-8">
         <AdminSidebar adminName={admin.name} />
-        <main className="flex-1 min-w-0">{children}</main>
+        <main className="flex-1 min-w-0 min-h-[calc(100vh-13rem)]">{children}</main>
       </div>
     </div>
   );

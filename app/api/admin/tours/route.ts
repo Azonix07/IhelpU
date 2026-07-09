@@ -3,6 +3,8 @@ import { connectDB } from '@/lib/mongodb';
 import { TourPackage } from '@/lib/models/TourPackage';
 import { getSession } from '@/lib/auth/guards';
 import { sanitizeTour } from '@/lib/validation/tour';
+import { DEFAULT_TOURS } from '@/lib/data/tours';
+import { isSeeded, markSeeded } from '@/lib/seed-marker';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -16,6 +18,13 @@ export async function GET() {
   if (!(await requireAdmin())) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   try {
     await connectDB();
+    // First time the admin opens this section, import the built-in packages so
+    // they show up and can be edited. Guarded so intentional deletes stick.
+    const count = await TourPackage.countDocuments({});
+    if (count === 0 && !(await isSeeded('toursSeeded'))) {
+      await TourPackage.insertMany(DEFAULT_TOURS);
+      await markSeeded('toursSeeded');
+    }
     const items = await TourPackage.find({}).sort({ order: 1, createdAt: 1 }).lean();
     return NextResponse.json({ items: items.map((i) => ({ ...i, _id: String(i._id) })) });
   } catch (err) {

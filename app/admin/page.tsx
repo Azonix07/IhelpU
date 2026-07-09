@@ -2,9 +2,16 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Inbox, Clock, CheckCircle2, Loader2, ArrowRight } from 'lucide-react';
+import { Inbox, Clock, CheckCircle2, Loader2, ArrowRight, LayoutGrid, MapPinned, Wallet, Settings2 } from 'lucide-react';
 import { STATUS_LABELS, STATUS_TONE, typeLabel, REQUEST_STATUSES, type RequestStatus } from '@/lib/constants/requests';
 import { cn } from '@/lib/utils';
+
+const manageLinks = [
+  { href: '/admin/services', label: 'Services', desc: 'Edit service catalog', icon: LayoutGrid, tone: 'text-brand-600 bg-brand-50 dark:bg-brand-950/40' },
+  { href: '/admin/tours', label: 'Tour Packages', desc: 'Prices, images & more', icon: MapPinned, tone: 'text-warm-600 bg-warm-50 dark:bg-warm-950/40' },
+  { href: '/admin/finance', label: 'Finance', desc: 'Income, expenses, profit', icon: Wallet, tone: 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40' },
+  { href: '/admin/settings', label: 'Site Settings', desc: 'Contact, hours, map', icon: Settings2, tone: 'text-amber-600 bg-amber-50 dark:bg-amber-950/40' },
+];
 
 interface Stats {
   total: number;
@@ -33,6 +40,17 @@ export default function AdminOverviewPage() {
       <div className="mb-8">
         <h1 className="text-2xl md:text-3xl font-bold">Overview</h1>
         <p className="text-muted-foreground text-sm mt-1">Live snapshot of all service requests.</p>
+      </div>
+
+      {/* Manage shortcuts */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-8">
+        {manageLinks.map((m) => (
+          <Link key={m.href} href={m.href} className="group p-4 rounded-2xl border border-border bg-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all">
+            <span className={cn('w-10 h-10 rounded-xl flex items-center justify-center mb-3', m.tone)}><m.icon className="w-5 h-5" /></span>
+            <div className="font-bold text-sm flex items-center gap-1">{m.label}<ArrowRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" /></div>
+            <div className="text-xs text-muted-foreground mt-0.5">{m.desc}</div>
+          </Link>
+        ))}
       </div>
 
       {loading ? (

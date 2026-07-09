@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { serviceCategories } from '@/lib/data/services';
+import { serviceIcon } from '@/lib/icons';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { useTranslation } from '@/lib/i18n/context';
 import { cn } from '@/lib/utils';
@@ -69,7 +70,7 @@ export function ServicesGrid() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
           {serviceCategories.map((cat, i) => {
             const tone = toneClasses[cat.color];
-            const Icon = cat.icon;
+            const Icon = serviceIcon(cat.iconName);
             const mapped = categoryNameMap[cat.id];
             const title = mapped ? t(mapped.titleKey) : cat.title;
             return (
