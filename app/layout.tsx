@@ -108,7 +108,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               priceRange: '₹₹',
               address: {
                 '@type': 'PostalAddress',
-                streetAddress: 'Behind Panikers Hospital, Bypass Road',
+                streetAddress: settings.addressLine,
                 addressLocality: 'Kodungallur',
                 addressRegion: 'Kerala',
                 postalCode: '680664',

@@ -118,7 +118,7 @@ export function EnquiryForm() {
                     {t('enquiry.visitShop')}
                   </div>
                   <p className="text-[15px] text-foreground/90 leading-[1.55]">
-                    {t('common.addressFull')}
+                    {s.addressLine}
                   </p>
                 </div>
               </div>

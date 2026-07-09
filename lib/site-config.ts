@@ -33,7 +33,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   phoneE164: '+917012317336',
   whatsapp: '917012317336',
   email: 'ihelpyoukdr@gmail.com',
-  addressLine: 'Behind Panikers Hospital, Bypass Road, Kodungallur, Thrissur, Kerala 680664',
+  addressLine: 'SHIPU BUILDING, opposite J J Castle, North nada, Kodungallur, Kerala 680664',
   city: 'Kodungallur, Thrissur',
   hoursText: 'Mon – Sat · 9 AM – 6 PM',
   hoursShort: 'Mon–Sat · 9 AM – 6 PM',

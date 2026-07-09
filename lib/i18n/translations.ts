@@ -50,8 +50,8 @@ export const translations = {
     workingHoursLabel: { en: 'Working Hours', ml: 'പ്രവൃത്തി സമയം' },
     workingHoursShort: { en: 'Mon–Sat · 9 AM – 6 PM', ml: 'തിങ്കൾ–ശനി · 9AM – 6PM' },
     addressFull: {
-      en: 'Behind Panikers Hospital, Bypass Road, Kodungallur, Thrissur, Kerala 680664',
-      ml: 'പണിക്കേഴ്സ് ഹോസ്പിറ്റലിന് പിന്നിൽ, ബൈപാസ് റോഡ്, കൊടുങ്ങല്ലൂർ, തൃശ്ശൂർ, കേരളം 680664',
+      en: 'SHIPU BUILDING, opposite J J Castle, North nada, Kodungallur, Kerala 680664',
+      ml: 'ഷിപ്പു ബിൽഡിംഗ്, ജെ ജെ കാസിലിന് എതിർവശം, നോർത്ത് നട, കൊടുങ്ങല്ലൂർ, കേരളം 680664',
     },
     kodungallur: { en: 'Kodungallur, Thrissur', ml: 'കൊടുങ്ങല്ലൂർ, തൃശ്ശൂർ' },
     kodungallurLong: { en: 'Kodungallur, Thrissur, Kerala', ml: 'കൊടുങ്ങല്ലൂർ, തൃശ്ശൂർ, കേരളം' },
