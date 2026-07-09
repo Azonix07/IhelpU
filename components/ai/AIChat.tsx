@@ -218,13 +218,13 @@ export function AIChat() {
             <div className="px-4 py-2 border-t border-border bg-muted/40">
               <div className="flex items-center gap-2 text-[12px]">
                 <a
-                  href="tel:+919876543210"
+                  href="tel:+917012317336"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 transition-colors font-bold"
                 >
                   <Phone className="w-3 h-3" /> {t('common.callNow')}
                 </a>
                 <a
-                  href="https://wa.me/919876543210"
+                  href="https://wa.me/917012317336"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 transition-colors font-bold"

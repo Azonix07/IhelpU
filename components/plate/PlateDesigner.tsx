@@ -105,7 +105,7 @@ function Section({
           {subtitle && <p className="text-sm text-muted-foreground mt-1">{subtitle}</p>}
         </div>
       </div>
-      <div className="pl-14">{children}</div>
+      <div className="pl-0 sm:pl-14">{children}</div>
     </div>
   );
 }
@@ -119,7 +119,9 @@ function seriesKey(vt: VehicleType): keyof typeof currentSeries {
 export function PlateDesigner() {
   const [vehicleType, setVehicleType] = useState<VehicleType>('four-wheeler');
   const [series, setSeries] = useState(currentSeries.fourWheeler.active);
-  const [number, setNumber] = useState(suggestNumber('four-wheeler'));
+  // Deterministic initial value (latest issued + 1) so SSR and client match — avoids a
+  // hydration mismatch. Users can randomise via the "suggest next" button.
+  const [number, setNumber] = useState(String(currentSeries.fourWheeler.latest + 1));
   const [size, setSize] = useState<Size>('long');
   const [color, setColor] = useState<Color>('white');
   const [name, setName] = useState('');
@@ -201,8 +203,8 @@ export function PlateDesigner() {
   return (
     <div className="grid lg:grid-cols-12 gap-8">
       {/* ============= LIVE PREVIEW PANEL ============= */}
-      <div className="lg:col-span-5 lg:sticky lg:top-28 self-start space-y-5">
-        <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-8 relative overflow-hidden border border-slate-700/50 shadow-elevated">
+      <div className="min-w-0 lg:col-span-5 lg:sticky lg:top-28 self-start space-y-5">
+        <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-4 sm:p-8 relative overflow-hidden border border-slate-700/50 shadow-elevated">
           {/* Subtle grid */}
           <div className="absolute inset-0 grid-bg opacity-20" />
 
@@ -219,7 +221,8 @@ export function PlateDesigner() {
             </div>
 
             {/* The plate — scaled to fit preview panel */}
-            <div className="flex items-center justify-center min-h-[260px] py-6">
+            <div className="flex items-center justify-center min-h-[200px] sm:min-h-[260px] py-6 overflow-hidden">
+              <div className="origin-center scale-[0.56] sm:scale-90 lg:scale-100">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`${vehicleType}-${size}-${color}-${series}-${number}`}
@@ -237,6 +240,7 @@ export function PlateDesigner() {
                   />
                 </motion.div>
               </AnimatePresence>
+              </div>
             </div>
 
             {/* Meta tags */}
@@ -253,7 +257,7 @@ export function PlateDesigner() {
             </div>
 
             <div className="mt-4 text-center text-[10px] text-white/40">
-              Real Kerala HSRP design with IND mark, Ashok Chakra hologram & laser-etched PIN
+              Live preview — this is how your fancy number looks on a KL-47 plate
             </div>
           </div>
         </div>
@@ -321,12 +325,12 @@ export function PlateDesigner() {
       </div>
 
       {/* ============= CONTROLS + FORM ============= */}
-      <form onSubmit={handleSubmit} className="lg:col-span-7 space-y-8">
+      <form onSubmit={handleSubmit} className="min-w-0 lg:col-span-7 space-y-8">
         {/* Step 1: Vehicle Type */}
         <Section
           step={1}
           title="Choose your vehicle type"
-          subtitle="This sets the plate color and active series"
+          subtitle="This sets the number series and availability"
         >
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
             {vehicleTypes.map((v) => {
@@ -413,8 +417,9 @@ export function PlateDesigner() {
           </div>
         </Section>
 
-        {/* Step 3: Plate Options */}
-        <Section step={3} title="Pick plate size & color">
+        {/* Step 3: Preview style (cosmetic only) */}
+        <Section step={3} title="Preview style" subtitle="Just to customise your on-screen preview — the booking is for the fancy number only">
+
           <div className="space-y-5">
             {/* Size */}
             <div>
@@ -515,7 +520,7 @@ export function PlateDesigner() {
           className="btn-primary btn-lg w-full"
         >
           {submitting ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
-          {submitting ? 'Submitting...' : 'Reserve This Number Plate'}
+          {submitting ? 'Submitting...' : 'Reserve This Fancy Number'}
         </button>
         <p className="text-sm text-center text-muted-foreground">
           We&apos;ll confirm availability and contact you on WhatsApp within 30 minutes.

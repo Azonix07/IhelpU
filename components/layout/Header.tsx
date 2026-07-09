@@ -60,10 +60,10 @@ export function Header() {
         <div className="container-x flex items-center justify-between h-9">
           <div className="flex items-center gap-5">
             <a
-              href="tel:+919876543210"
+              href="tel:+917012317336"
               className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-warm-300 transition-colors"
             >
-              <Phone className="w-3.5 h-3.5" /> +91 98765 43210
+              <Phone className="w-3.5 h-3.5" /> +91 70123 17336
             </a>
             <span className="hidden lg:inline-flex items-center gap-1.5 text-brand-200">
               <MapPin className="w-3.5 h-3.5" /> {t('common.kodungallur')}
@@ -153,7 +153,7 @@ export function Header() {
             <LanguageSwitcher variant="pill" className="hidden sm:inline-flex" />
             <ThemeToggle />
             <a
-              href="https://wa.me/919876543210"
+              href="https://wa.me/917012317336"
               target="_blank"
               rel="noopener noreferrer"
               className="hidden md:inline-flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white transition-all shadow-sm hover:shadow-md hover:scale-[1.04] active:scale-95"
@@ -245,7 +245,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="lg:hidden fixed top-[68px] left-0 right-0 z-40 bg-background border-b border-border shadow-card overflow-hidden"
+            className="lg:hidden fixed top-[60px] left-0 right-0 z-40 bg-background border-b border-border shadow-card overflow-hidden"
           >
             <nav className="container-x py-4 flex flex-col gap-1 max-h-[calc(100vh-100px)] overflow-y-auto">
               <div className="sm:hidden mb-2">
@@ -300,10 +300,10 @@ export function Header() {
               </div>
 
               <div className="pt-3 mt-2 border-t border-border flex flex-col gap-2">
-                <a href="tel:+919876543210" className="btn-primary btn-lg w-full">
-                  <Phone className="w-5 h-5" /> {t('common.callUs')}: +91 98765 43210
+                <a href="tel:+917012317336" className="btn-primary btn-lg w-full">
+                  <Phone className="w-5 h-5" /> {t('common.callUs')}: +91 70123 17336
                 </a>
-                <a href="https://wa.me/919876543210" className="btn-success btn-lg w-full">
+                <a href="https://wa.me/917012317336" className="btn-success btn-lg w-full">
                   <MessageCircle className="w-5 h-5" /> {t('common.whatsappUs')}
                 </a>
               </div>

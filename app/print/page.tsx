@@ -105,7 +105,7 @@ export default function PrintPage() {
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3 text-sm text-muted-foreground">
-            <span className="inline-flex items-center gap-1.5"><Clock className="w-4 h-4 text-emerald-500" /> Open Mon–Sat, 9 AM – 8 PM</span>
+            <span className="inline-flex items-center gap-1.5"><Clock className="w-4 h-4 text-emerald-500" /> Open Mon–Sat, 9 AM – 6 PM</span>
             <span className="hidden sm:inline">·</span>
             <span className="inline-flex items-center gap-1.5"><Sparkles className="w-4 h-4 text-warm-500" /> Trusted by students across Kodungallur</span>
           </div>

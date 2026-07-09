@@ -54,7 +54,7 @@ export function EnquiryForm() {
           {/* LEFT — Big contact cards */}
           <div className="lg:col-span-5 space-y-4">
             <motion.a
-              href="tel:+919876543210"
+              href="tel:+917012317336"
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -69,14 +69,14 @@ export function EnquiryForm() {
                     {t('common.callUs')}
                   </div>
                   <div className="phone-display text-[22px] md:text-[24px] text-foreground leading-tight">
-                    +91 98765 43210
+                    +91 70123 17336
                   </div>
                 </div>
               </div>
             </motion.a>
 
             <motion.a
-              href="https://wa.me/919876543210"
+              href="https://wa.me/917012317336"
               target="_blank"
               rel="noopener noreferrer"
               initial={{ opacity: 0, y: 16 }}

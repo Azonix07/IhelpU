@@ -51,7 +51,7 @@ export function emailLayout(heading: string, bodyHtml: string): string {
         <h2 style="margin:0 0 16px;color:#111827;font-size:20px">${heading}</h2>
         ${bodyHtml}
         <hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0" />
-        <p style="color:#6b7280;font-size:13px;margin:0">Kodungallur, Thrissur, Kerala · +91 98765 43210</p>
+        <p style="color:#6b7280;font-size:13px;margin:0">Kodungallur, Thrissur, Kerala · +91 70123 17336</p>
       </div>
     </div>`;
 }

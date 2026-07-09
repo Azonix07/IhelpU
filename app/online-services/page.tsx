@@ -18,7 +18,7 @@ const flowPages: {
   href?: string;
 }[] = [
   { slug: 'print', title: 'Student Print Hub', desc: 'Upload PDFs, choose print options, and pick up — with live pricing.', icon: Printer, color: 'from-brand-500 to-warm-500', featured: true, href: '/print' },
-  { slug: 'number-plate', title: 'HSRP Number Plate', desc: 'Design your KL-47 plate, check availability, and reserve fancy numbers.', icon: Car, color: 'from-amber-500 to-orange-600' },
+  { slug: 'number-plate', title: 'Fancy Number Booking', desc: 'Check KL-47 fancy number availability and reserve your lucky number online.', icon: Car, color: 'from-amber-500 to-orange-600' },
   { slug: 'insurance-quote', title: 'Insurance Quote', desc: 'Get instant quotes for auto, health, and life insurance.', icon: Shield, color: 'from-brand-500 to-brand-700' },
   { slug: 'ticket-booking', title: 'Ticket Booking', desc: 'Domestic & international flights, bus bookings.', icon: Plane, color: 'from-orange-500 to-amber-600' },
   { slug: 'document-request', title: 'Document Services', desc: 'Passport, voter ID, ration card, certificates, Aadhaar.', icon: FileText, color: 'from-emerald-500 to-emerald-700' },
@@ -32,8 +32,8 @@ export default function OnlineServicesPage() {
     <>
       <PageHero
         eyebrow="Apply Online"
-        title={<>Get services delivered to <span className="bg-gradient-to-r from-warm-500 to-gold-500 bg-clip-text text-transparent">your doorstep</span></>}
-        description="No need to visit our shop. Apply online, track progress, and get delivery — or collect at your convenience."
+        title={<>Get your services done <span className="bg-gradient-to-r from-warm-500 to-gold-500 bg-clip-text text-transparent">online</span></>}
+        description="No need to visit our shop first. Apply online, track progress in real time, and collect from our shop when it's ready."
       >
         <div className="flex items-center gap-4 text-sm text-foreground/70">
           <span className="flex items-center gap-1.5"><Zap className="w-4 h-4 text-amber-400" /> Instant confirmation</span>

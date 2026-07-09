@@ -383,7 +383,7 @@ export function TicketDesigner() {
                   onChange={(e) => setPhone(e.target.value)}
                   type="tel"
                   className="input"
-                  placeholder="+91 98765 43210"
+                  placeholder="+91 70123 17336"
                   required
                 />
               </div>

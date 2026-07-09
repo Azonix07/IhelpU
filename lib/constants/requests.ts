@@ -7,8 +7,8 @@ export const STATUS_LABELS: Record<RequestStatus, string> = {
   pending: 'Received',
   confirmed: 'Confirmed',
   processing: 'Processing',
-  ready: 'Ready',
-  delivered: 'Delivered',
+  ready: 'Ready for Pickup',
+  delivered: 'Collected',
   completed: 'Completed',
 };
 
@@ -17,8 +17,8 @@ export const STATUS_TIMELINE: Record<RequestStatus, { label: string; message: st
   pending: { label: 'Request Received', message: 'We received your request and will confirm shortly.' },
   confirmed: { label: 'Confirmed', message: 'Your request has been confirmed and is queued for processing.' },
   processing: { label: 'Processing', message: 'We are actively working on your request.' },
-  ready: { label: 'Ready', message: 'Your request is ready — we will contact you about collection or delivery.' },
-  delivered: { label: 'Delivered', message: 'Your request has been delivered.' },
+  ready: { label: 'Ready for Pickup', message: 'Your request is ready — please collect it from our shop in Kodungallur.' },
+  delivered: { label: 'Collected', message: 'Your request has been collected. Thank you!' },
   completed: { label: 'Completed', message: 'Your request is complete. Thank you for choosing us!' },
 };
 
@@ -32,7 +32,7 @@ export const STATUS_TONE: Record<RequestStatus, string> = {
 };
 
 export const TYPE_LABELS: Record<string, string> = {
-  'number-plate': 'HSRP Number Plate',
+  'number-plate': 'Fancy Number (KL-47)',
   'bus-ticket': 'Bus Ticket Booking',
   'air-ticket': 'Air Ticket Booking',
   'insurance-quote': 'Insurance Quote',

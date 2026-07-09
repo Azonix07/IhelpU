@@ -100,10 +100,10 @@ export default function AboutPage() {
                   I Help You Online Kendram started in 2018 with a simple mission: make government and financial services accessible to everyone in Kodungallur without the hassle of traveling to district offices or dealing with complex paperwork.
                 </p>
                 <p>
-                  Over the years, we&apos;ve grown from a small insurance agency to a comprehensive service center handling everything from passport applications to vehicle number plate bookings, air ticket reservations to bill payments.
+                  Over the years, we&apos;ve grown from a small insurance agency to a comprehensive service center handling everything from passport applications to KL-47 fancy number bookings, air ticket reservations to bill payments.
                 </p>
                 <p>
-                  Today, with our online portal, you don&apos;t even need to visit our shop for most services. Apply from home, track progress online, and get doorstep delivery.
+                  Today, with our online portal, you don&apos;t even need to visit our shop to get started. Apply from home, track progress online, and simply pick it up when it&apos;s ready.
                 </p>
               </div>
             </div>

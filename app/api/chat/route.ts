@@ -8,8 +8,8 @@ interface ChatMessage {
   content: string;
 }
 
-const PHONE = process.env.NEXT_PUBLIC_PHONE || '+91 98765 43210';
-const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP || '919876543210';
+const PHONE = process.env.NEXT_PUBLIC_PHONE || '+91 70123 17336';
+const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP || '917012317336';
 
 const FALLBACK_EN = `Thanks for reaching out! Our live assistant isn't available right now. Please call us at ${PHONE} or message us on WhatsApp (https://wa.me/${WHATSAPP}) and our team will help you right away.`;
 const FALLBACK_ML = `ബന്ധപ്പെട്ടതിന് നന്ദി! ഞങ്ങളുടെ ലൈവ് അസിസ്റ്റന്റ് ഇപ്പോൾ ലഭ്യമല്ല. ദയവായി ${PHONE} എന്ന നമ്പറിൽ വിളിക്കുക അല്ലെങ്കിൽ WhatsApp-ൽ (https://wa.me/${WHATSAPP}) സന്ദേശം അയയ്ക്കുക — ഞങ്ങളുടെ ടീം ഉടൻ സഹായിക്കും.`;
@@ -26,14 +26,16 @@ The shop helps people with:
 - Insurance: car, two-wheeler, taxi, commercial vehicle, health, life and general insurance.
 - Travel & ticketing: domestic and international air tickets, bus booking (KSRTC/private), and tour packages.
 - Government services: passport (new/renewal/tatkal), voter ID, ration card, Aadhaar, birth/death/income/caste certificates.
-- RTO / HSRP: HSRP number plate booking and fancy number reservation for KL-47.
+- RTO / Fancy Numbers: booking and reservation of fancy & premium KL-47 registration numbers only (we do NOT fabricate or book general/regular number plates).
+- Student printing: upload PDFs online, choose print options, and collect the prints from the shop.
 - Financial services: electricity/water/gas/phone/broadband bill payments, mobile & DTH recharge, and loan assistance.
 
 Contact details:
 - Phone: ${PHONE}
 - WhatsApp: https://wa.me/${WHATSAPP}
 - Location: Kodungallur, Thrissur, Kerala.
-- Customers can apply online through the website or visit the shop in person, and track requests using the tracking ID they receive.
+- Working hours: Monday to Saturday, 9 AM to 6 PM.
+- We do NOT offer home delivery — customers collect completed work from our shop in Kodungallur. They can apply online through the website or visit in person, and track requests using the tracking ID they receive.
 
 Guidelines:
 ${langLine}

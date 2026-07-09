@@ -1,11 +1,11 @@
 # I Help You Online Kendram — Next.js Frontend
 
-A modern, interactive Next.js 14 frontend for the Kodungallur-based service center, with online service requests, real-time tracking, and an interactive KL-47 HSRP number plate designer.
+A modern, interactive Next.js 14 frontend for the Kodungallur-based service center, with online service requests, real-time tracking, and an interactive KL-47 fancy number booking tool.
 
 ## Highlights
 
 - **Interactive Number Plate Designer** — KL-47 (Kodungallur RTO) with vehicle type, series, number, size, style, color, and live availability check based on the latest issued series.
-- **Online Service Requests** — Insurance quotes, ticket booking, document requests, bill payments, and number plate fabrication. Every request creates a tracking ID and emails the admin.
+- **Online Service Requests** — Insurance quotes, ticket booking, document requests, bill payments, and fancy number booking (KL-47). Every request creates a tracking ID and emails the admin.
 - **Real-time tracking** — Customers can paste a request ID and see exactly where their request is in the pipeline.
 - **Modern design** — Glassmorphism, smooth Framer Motion animations, dark mode, gradient hero, floating preview cards, animated counters, marquee testimonials.
 - **MongoDB + Mongoose** — Full data models for users, service requests, number plates, and bookings.

@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
 
 // Human-friendly labels for the request "type" coming from the various designers/forms.
 const TYPE_LABELS: Record<string, string> = {
-  'number-plate': 'HSRP Number Plate',
+  'number-plate': 'Fancy Number (KL-47)',
   'bus-ticket': 'Bus Ticket Booking',
   'air-ticket': 'Air Ticket Booking',
   'insurance-quote': 'Insurance Quote',

@@ -222,7 +222,7 @@ export default function ServicesPage() {
                             </Link>
                           ) : (
                             <a
-                              href="tel:+919876543210"
+                              href="tel:+917012317336"
                               className={cn(
                                 'flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-[14px] font-bold transition-all',
                                 tone.cta
@@ -233,7 +233,7 @@ export default function ServicesPage() {
                             </a>
                           )}
                           <a
-                            href="https://wa.me/919876543210"
+                            href="https://wa.me/917012317336"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white transition-colors shrink-0"

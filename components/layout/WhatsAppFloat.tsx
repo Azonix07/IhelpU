@@ -8,7 +8,7 @@ export function WhatsAppFloat() {
   const { t } = useTranslation();
   return (
     <motion.a
-      href="https://wa.me/919876543210?text=Hi%2C%20I%20need%20help%20with%20a%20service"
+      href="https://wa.me/917012317336?text=Hi%2C%20I%20need%20help%20with%20a%20service"
       target="_blank"
       rel="noopener noreferrer"
       initial={{ scale: 0, opacity: 0 }}

@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'I Help You Online Kendram',
     short_name: 'IHY Kendram',
     description:
-      'Insurance, travel, RTO/HSRP number plates, and government services in Kodungallur — apply online and track in real time.',
+      'Insurance, travel, RTO fancy number booking, and government services in Kodungallur — apply online and track in real time.',
     start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',

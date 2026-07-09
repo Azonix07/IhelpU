@@ -42,12 +42,12 @@ export function PromoBanner() {
               </div>
 
               <h3 className="text-white text-3xl md:text-4xl lg:text-[2.75rem] font-display font-extrabold leading-[1.1] mb-5">
-                Design your <span className="text-gold-300">KL-47 number plate</span> online
+                Book your <span className="text-gold-300">KL-47 fancy number</span> online
               </h3>
 
               <p className="text-white/85 text-[17px] md:text-lg leading-[1.65] max-w-xl mb-7">
-                Check fancy number availability, preview your design in real time,
-                and reserve your plate — no need to visit the RTO.
+                Choose your lucky fancy number, check its availability in real time,
+                and reserve it with us — no need to visit the RTO.
               </p>
 
               <div className="flex flex-wrap gap-3">
@@ -55,7 +55,7 @@ export function PromoBanner() {
                   href="/online-services/number-plate"
                   className="btn-white btn-lg"
                 >
-                  Design Your Plate
+                  Book Fancy Number
                   <ArrowRight className="w-5 h-5" />
                 </Link>
                 <Link

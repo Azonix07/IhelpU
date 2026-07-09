@@ -26,7 +26,7 @@ export function MapSection() {
             />
 
             {/* Floating info card */}
-            <div className="absolute top-5 left-5 md:top-7 md:left-7 max-w-xs bg-background border-2 border-border rounded-2xl shadow-card-hover p-5">
+            <div className="relative m-4 max-w-none md:absolute md:top-7 md:left-7 md:m-0 md:max-w-xs bg-background border-2 border-border rounded-2xl shadow-card-hover p-5">
               <div className="flex items-start gap-3 mb-4">
                 <div className="w-11 h-11 rounded-xl bg-warm-500 text-white flex items-center justify-center shrink-0">
                   <MapPin className="w-5 h-5" />
@@ -45,7 +45,7 @@ export function MapSection() {
                 href="https://www.google.com/maps/dir/?api=1&destination=10.228724,76.1988517"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary btn-sm w-full"
+                className="btn-primary w-full"
               >
                 <Navigation className="w-4 h-4" />
                 Get Directions

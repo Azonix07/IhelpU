@@ -46,11 +46,11 @@ export function Footer() {
               <p className="text-brand-200 text-[16px]">{t('footer.needHelpDesc')}</p>
             </div>
             <div className="flex flex-wrap gap-3 justify-center">
-              <a href="tel:+919876543210" className="btn-warm btn-lg">
+              <a href="tel:+917012317336" className="btn-warm btn-lg">
                 <Phone className="w-5 h-5" />
-                {t('common.callUs')}: +91 98765 43210
+                {t('common.callUs')}: +91 70123 17336
               </a>
-              <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" className="btn-success btn-lg">
+              <a href="https://wa.me/917012317336" target="_blank" rel="noopener noreferrer" className="btn-success btn-lg">
                 <MessageCircle className="w-5 h-5" />
                 {t('common.whatsapp')}
               </a>
@@ -137,8 +137,8 @@ export function Footer() {
                 </li>
                 <li className="flex items-center gap-3">
                   <Phone className="w-5 h-5 text-warm-400 shrink-0" />
-                  <a href="tel:+919876543210" className="text-[15px] font-bold text-white hover:text-warm-400 transition-colors">
-                    +91 98765 43210
+                  <a href="tel:+917012317336" className="text-[15px] font-bold text-white hover:text-warm-400 transition-colors">
+                    +91 70123 17336
                   </a>
                 </li>
                 <li className="flex items-center gap-3">

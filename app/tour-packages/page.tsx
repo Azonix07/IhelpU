@@ -85,7 +85,7 @@ export default function TourPackagesPage() {
                       <span className="text-lg font-bold">₹{pkg.price.toLocaleString('en-IN')}</span>
                       <span className="text-xs text-muted-foreground"> /person</span>
                     </div>
-                    <a href={`https://wa.me/919876543210?text=Hi,%20I'm%20interested%20in%20the%20${encodeURIComponent(pkg.title)}%20package`} target="_blank" rel="noopener noreferrer" className="btn-primary btn-sm text-xs">
+                    <a href={`https://wa.me/917012317336?text=Hi,%20I'm%20interested%20in%20the%20${encodeURIComponent(pkg.title)}%20package`} target="_blank" rel="noopener noreferrer" className="btn-primary btn-sm text-xs">
                       Enquire <ArrowRight className="w-3 h-3" />
                     </a>
                   </div>
@@ -104,10 +104,10 @@ export default function TourPackagesPage() {
             <h3 className="text-xl font-bold mb-2">Want a custom package?</h3>
             <p className="text-muted-foreground mb-4">Tell us your destination, dates, and budget — we&apos;ll create a personalized itinerary for you.</p>
             <div className="flex flex-wrap justify-center gap-3">
-              <a href="https://wa.me/919876543210?text=Hi,%20I%20want%20a%20custom%20tour%20package" target="_blank" rel="noopener noreferrer" className="btn-primary">
+              <a href="https://wa.me/917012317336?text=Hi,%20I%20want%20a%20custom%20tour%20package" target="_blank" rel="noopener noreferrer" className="btn-primary">
                 WhatsApp Us <ArrowRight className="w-4 h-4" />
               </a>
-              <a href="tel:+919876543210" className="btn-ghost">
+              <a href="tel:+917012317336" className="btn-ghost">
                 <Phone className="w-4 h-4" /> Call Now
               </a>
             </div>

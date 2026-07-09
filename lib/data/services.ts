@@ -69,7 +69,7 @@ export const serviceCategories: ServiceCategory[] = [
       { slug: 'voter-id', title: 'Voter ID', description: 'New voter ID, corrections, and address changes.', icon: IdCard, onlineAvailable: true, onlineFlow: 'document-request', estimatedDays: '7–10 days', startingPrice: 300 },
       { slug: 'ration-card', title: 'Ration Card', description: 'New ration card, additions, and corrections.', icon: FileText, onlineAvailable: true, onlineFlow: 'document-request', estimatedDays: '15–30 days', startingPrice: 500 },
       { slug: 'certificates', title: 'Certificates', description: 'Birth, death, income, caste, and other certificates.', icon: Award, onlineAvailable: true, onlineFlow: 'document-request', estimatedDays: '5–10 days', startingPrice: 200 },
-      { slug: 'rto-hsrp', title: 'RTO / HSRP Number Plate', description: 'HSRP plate booking, fancy number reservation for KL-47.', icon: Car, onlineAvailable: true, onlineFlow: 'number-plate', estimatedDays: '3–7 days', startingPrice: 600 },
+      { slug: 'fancy-number', title: 'Fancy Number Booking', description: 'Reserve premium & fancy KL-47 registration numbers — we handle the booking.', icon: Car, onlineAvailable: true, onlineFlow: 'number-plate', estimatedDays: '3–7 days', startingPrice: 600 },
       { slug: 'aadhaar-services', title: 'Aadhaar Services', description: 'New Aadhaar enrollment, update, and corrections.', icon: IdCard, onlineAvailable: true, onlineFlow: 'document-request', estimatedDays: '3–5 days', startingPrice: 100 },
     ],
   },

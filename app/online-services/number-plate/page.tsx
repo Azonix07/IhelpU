@@ -3,8 +3,8 @@ import { PageHero } from '@/components/ui/PageHero';
 import { PlateDesigner } from '@/components/plate/PlateDesigner';
 
 export const metadata: Metadata = {
-  title: 'HSRP Number Plate Booking (KL-47)',
-  description: 'Design your KL-47 HSRP number plate, check fancy-number availability, and reserve online in Kodungallur.',
+  title: 'Fancy Number Booking (KL-47)',
+  description: 'Book premium & fancy KL-47 registration numbers online in Kodungallur — check availability instantly and reserve with us.',
 };
 
 export default function NumberPlatePage() {
@@ -12,8 +12,8 @@ export default function NumberPlatePage() {
     <>
       <PageHero
         eyebrow="Apply Online"
-        title={<>Design your <span className="bg-gradient-to-r from-gold-500 to-warm-600 bg-clip-text text-transparent">KL-47 plate</span></>}
-        description="Preview your High-Security Registration Plate, check fancy-number availability, and reserve it — we handle the RTO paperwork and delivery."
+        title={<>Book your <span className="bg-gradient-to-r from-gold-500 to-warm-600 bg-clip-text text-transparent">KL-47 fancy number</span></>}
+        description="Choose your lucky fancy number, check its availability in real time, and reserve it with us — we handle the RTO booking and confirm your reservation on WhatsApp."
       />
       <section className="section">
         <div className="container-x">

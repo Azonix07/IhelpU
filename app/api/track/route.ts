@@ -1,32 +1,10 @@
 import { NextResponse } from 'next/server';
 import { connectDB } from '@/lib/mongodb';
 import { ServiceRequest } from '@/lib/models/ServiceRequest';
+import { statusLabel, typeLabel } from '@/lib/constants/requests';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
-
-const TYPE_LABELS: Record<string, string> = {
-  'number-plate': 'HSRP Number Plate',
-  'bus-ticket': 'Bus Ticket Booking',
-  'air-ticket': 'Air Ticket Booking',
-  'insurance-quote': 'Insurance Quote',
-  'document-request': 'Document / Government Service',
-  'bill-payment': 'Bill Payment',
-  'generic-request': 'Service Request',
-};
-
-function labelFor(type: string) {
-  return TYPE_LABELS[type] || type.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-}
-
-const STATUS_LABELS: Record<string, string> = {
-  pending: 'Received',
-  confirmed: 'Confirmed',
-  processing: 'Processing',
-  ready: 'Ready',
-  delivered: 'Delivered',
-  completed: 'Completed',
-};
 
 function fmtDate(d: Date | string): string {
   const date = typeof d === 'string' ? new Date(d) : d;
@@ -64,8 +42,8 @@ export async function GET(req: Request) {
       found: true,
       data: {
         requestId: doc.requestId,
-        type: labelFor(doc.type),
-        status: STATUS_LABELS[doc.status] || doc.status,
+        type: typeLabel(doc.type),
+        status: statusLabel(doc.status),
         timeline,
       },
     });

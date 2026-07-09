@@ -14,7 +14,7 @@ import {
 } from '@/lib/pricing/print';
 import { formatINR, cn } from '@/lib/utils';
 
-const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP || '919876543210';
+const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP || '917012317336';
 const MAX_FILE = 20 * 1024 * 1024;
 
 interface Entry {
@@ -283,7 +283,7 @@ export function PrintHub() {
                             min={1}
                             value={e.pages}
                             onChange={(ev) => setEntryPages(e.id, parseInt(ev.target.value, 10))}
-                            className="w-12 h-6 px-1 rounded border border-border bg-background text-center text-xs font-semibold"
+                            className="w-14 h-8 px-1 rounded border border-border bg-background text-center text-xs font-semibold"
                             aria-label="Pages"
                           />
                           pages {!e.detected && <span className="text-warm-600" title="Auto-detect failed — please confirm">(check)</span>}
@@ -291,7 +291,7 @@ export function PrintHub() {
                       )}
                     </div>
                   </div>
-                  <button onClick={() => removeEntry(e.id)} aria-label={`Remove ${e.name}`} className="w-8 h-8 rounded-lg hover:bg-muted flex items-center justify-center text-muted-foreground shrink-0">
+                  <button onClick={() => removeEntry(e.id)} aria-label={`Remove ${e.name}`} className="w-10 h-10 rounded-lg hover:bg-muted flex items-center justify-center text-muted-foreground shrink-0">
                     <X className="w-4 h-4" />
                   </button>
                 </motion.div>

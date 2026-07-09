@@ -104,7 +104,7 @@ export function Hero() {
 
             {/* Big visible phone number */}
             <motion.a
-              href="tel:+919876543210"
+              href="tel:+917012317336"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.6 }}
@@ -117,8 +117,8 @@ export function Hero() {
                 <div className="text-[13px] font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
                   {t('common.callUsAnytime')}
                 </div>
-                <div className="phone-display text-[28px] md:text-[32px] text-foreground group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                  +91 98765 43210
+                <div className="phone-display text-[22px] sm:text-[28px] md:text-[32px] text-foreground group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                  +91 70123 17336
                 </div>
               </div>
             </motion.a>
@@ -134,7 +134,7 @@ export function Hero() {
                 <ArrowRight className="w-5 h-5" />
               </Link>
               <a
-                href="https://wa.me/919876543210"
+                href="https://wa.me/917012317336"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-success btn-lg"
