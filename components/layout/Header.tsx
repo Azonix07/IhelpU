@@ -98,19 +98,20 @@ export function Header() {
         )}
       >
         <div className="container-x flex items-center gap-3 xl:gap-5">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-            <div className="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-500 via-brand-600 to-brand-700 flex items-center justify-center text-white font-display font-extrabold text-[13px] shadow-md overflow-hidden ring-1 ring-brand-700/20">
-              <span className="relative z-10 tracking-tight">IHY</span>
-              <div className="absolute inset-0 bg-gradient-to-br from-white/25 via-white/5 to-transparent" />
-              <div className="absolute -inset-1 bg-gradient-to-tr from-warm-400/0 via-warm-400/0 to-warm-400/30 opacity-0 group-hover:opacity-100 transition-opacity" />
-            </div>
-            <div className="leading-tight whitespace-nowrap">
-              <div className="font-display font-bold text-[15px] text-foreground">I Help You</div>
-              <div className="text-[10px] uppercase tracking-[0.15em] text-muted-foreground font-semibold">
-                Online Kendram
-              </div>
-            </div>
+          {/* Logo — full wordmark on tablet/desktop, compact icon on mobile */}
+          <Link href="/" className="flex items-center shrink-0" aria-label={`${s.businessName} — Home`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/logo-full.png"
+              alt={s.businessName}
+              className="hidden sm:block h-11 lg:h-12 w-auto dark:bg-white dark:rounded-lg dark:px-2.5 dark:py-1.5"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/logo-icon.png"
+              alt={s.businessName}
+              className="sm:hidden h-10 w-auto"
+            />
           </Link>
 
           {/* Desktop nav */}

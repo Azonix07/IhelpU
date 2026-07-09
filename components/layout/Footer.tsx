@@ -164,7 +164,16 @@ export function Footer() {
 
           <div className="mt-12 pt-6 border-t border-brand-800 flex flex-col md:flex-row items-center justify-between gap-3 text-[13px] text-brand-300">
             <p>© {new Date().getFullYear()} {s.businessName}. {t('footer.rights')}</p>
-            <div className="flex gap-5">
+            <div className="flex items-center gap-5">
+              <a
+                href="https://www.carboncrew.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+              >
+                Crafted by
+                <span className="font-semibold text-brand-100">Carbon Crew</span>
+              </a>
               <Link href="/login" className="hover:text-white transition-colors">
                 {t('footer.adminLogin')}
               </Link>

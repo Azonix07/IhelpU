@@ -13,7 +13,7 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: 'en-IN',
     categories: ['business', 'government', 'travel', 'finance'],
     icons: [
-      { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' },
+      { src: '/images/logo-icon.png', sizes: 'any', type: 'image/png' },
     ],
   };
 }

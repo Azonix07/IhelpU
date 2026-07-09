@@ -72,6 +72,11 @@ export const metadata: Metadata = {
     images: ['/images/hero-storefront.png'],
   },
   robots: { index: true, follow: true },
+  icons: {
+    icon: '/images/logo-icon.png',
+    shortcut: '/images/logo-icon.png',
+    apple: '/images/logo-icon.png',
+  },
 };
 
 // Render dynamically so edits made in the admin CMS (settings, tours,
