@@ -12,6 +12,7 @@ export interface TourItem {
   emoji: string;
   intl: boolean;
   image?: string; // optional custom banner; falls back to domestic/international
+  hasImage?: boolean; // set by the admin list endpoint (which omits the heavy image)
   order?: number;
   active?: boolean;
 }

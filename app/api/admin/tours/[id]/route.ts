@@ -12,6 +12,19 @@ async function requireAdmin() {
   return session?.role === 'admin';
 }
 
+export async function GET(_req: Request, { params }: { params: { id: string } }) {
+  if (!(await requireAdmin())) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  try {
+    await connectDB();
+    const item = await TourPackage.findById(params.id).lean();
+    if (!item) return NextResponse.json({ error: 'Not found' }, { status: 404 });
+    return NextResponse.json({ item: { ...item, _id: String((item as { _id: unknown })._id) } });
+  } catch (err) {
+    console.error('Get tour failed:', err);
+    return NextResponse.json({ error: 'Database unavailable.' }, { status: 503 });
+  }
+}
+
 export async function PATCH(req: Request, { params }: { params: { id: string } }) {
   if (!(await requireAdmin())) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   let body: Record<string, unknown>;

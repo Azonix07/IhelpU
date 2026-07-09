@@ -19,9 +19,11 @@ export function sanitizeService(body: Record<string, unknown>) {
     description: String(body.description || '').trim(),
     iconName: String(body.iconName || 'Shield').trim() || 'Shield',
     onlineAvailable: body.onlineAvailable === undefined ? true : Boolean(body.onlineAvailable),
-    onlineFlow: flow,
-    estimatedDays: body.estimatedDays ? String(body.estimatedDays).trim() : undefined,
-    startingPrice: priceRaw === '' || priceRaw === undefined || priceRaw === null ? undefined : Number(priceRaw) || 0,
+    onlineFlow: flow ?? null,
+    // Use '' / null (not undefined) so clearing a value persists — Mongoose
+    // drops `undefined` fields from an update, leaving the old value in place.
+    estimatedDays: body.estimatedDays ? String(body.estimatedDays).trim() : '',
+    startingPrice: priceRaw === '' || priceRaw === undefined || priceRaw === null ? null : Number(priceRaw) || 0,
     order: Number(body.order) || 0,
     active: body.active === undefined ? true : Boolean(body.active),
   };

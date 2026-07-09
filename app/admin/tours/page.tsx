@@ -4,7 +4,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { Loader2, Plus, Pencil, Trash2, Save, X, MapPin, Star, Eye, EyeOff } from 'lucide-react';
 import { formatINR, cn } from '@/lib/utils';
-import type { TourItem } from '@/lib/data/tours';
+import { ImageUpload } from '@/components/ui/ImageUpload';
+import { tourImage, type TourItem } from '@/lib/data/tours';
 
 type Draft = Omit<TourItem, 'highlights'> & { highlights: string };
 
@@ -59,6 +60,17 @@ export default function AdminToursPage() {
       toast.error('Could not save package.');
     } finally {
       setSaving(false);
+    }
+  };
+
+  // The list omits the (heavy) image; fetch the full record before editing.
+  const startEdit = async (t: TourItem) => {
+    try {
+      const res = await fetch(`/api/admin/tours/${t._id}`, { cache: 'no-store' });
+      const json = await res.json();
+      setEditing(toDraft(json.item || t));
+    } catch {
+      setEditing(toDraft(t));
     }
   };
 
@@ -120,7 +132,14 @@ export default function AdminToursPage() {
             <label className="text-sm"><span className="font-semibold">Emoji</span><input value={editing.emoji} onChange={(e) => upd('emoji', e.target.value)} className="input mt-1" placeholder="🌴" /></label>
             <label className="text-sm"><span className="font-semibold">Display order</span><input type="number" value={editing.order} onChange={(e) => upd('order', Number(e.target.value))} className="input mt-1" /></label>
             <label className="sm:col-span-2 text-sm"><span className="font-semibold">Highlights</span><input value={editing.highlights} onChange={(e) => upd('highlights', e.target.value)} className="input mt-1" placeholder="Comma-separated, e.g. Houseboat, Munnar, Kumarakom" /></label>
-            <label className="sm:col-span-2 text-sm"><span className="font-semibold">Banner image URL (optional)</span><input value={editing.image || ''} onChange={(e) => upd('image', e.target.value)} className="input mt-1" placeholder="Leave blank to use the default domestic/international image" /></label>
+            <div className="sm:col-span-2">
+              <ImageUpload
+                value={editing.image || ''}
+                onChange={(v) => upd('image', v)}
+                label="Banner image"
+                hint="Optional — leave blank to use the default domestic / international image. Uploads are auto-resized & compressed."
+              />
+            </div>
             <div className="flex items-center gap-4">
               <label className="inline-flex items-center gap-2 text-sm font-semibold"><input type="checkbox" checked={editing.intl} onChange={(e) => upd('intl', e.target.checked)} className="w-4 h-4 accent-brand-600" /> International</label>
               <label className="inline-flex items-center gap-2 text-sm font-semibold"><input type="checkbox" checked={editing.active} onChange={(e) => upd('active', e.target.checked)} className="w-4 h-4 accent-brand-600" /> Active (visible)</label>
@@ -148,7 +167,12 @@ export default function AdminToursPage() {
         <div className="grid sm:grid-cols-2 gap-4">
           {items.map((t) => (
             <div key={t._id} className={cn('p-4 rounded-2xl border bg-card flex gap-3', t.active ? 'border-border' : 'border-dashed border-border opacity-70')}>
-              <div className="text-3xl shrink-0">{t.emoji}</div>
+              <div className="relative w-14 h-14 rounded-xl overflow-hidden shrink-0 bg-muted">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={tourImage(t)} alt="" className="w-full h-full object-cover" />
+                <span className="absolute bottom-0 right-0 text-sm bg-white/80 dark:bg-black/60 rounded-tl-md px-0.5 leading-none">{t.emoji}</span>
+                {t.hasImage && <span className="absolute top-0 left-0 text-[8px] font-bold uppercase bg-brand-600 text-white px-1 rounded-br-md leading-tight" title="Custom banner uploaded">IMG</span>}
+              </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
                   <span className="font-bold truncate">{t.title}</span>
@@ -157,7 +181,7 @@ export default function AdminToursPage() {
                 <div className="text-xs text-muted-foreground">{t.duration} · {t.persons} · <span className="inline-flex items-center gap-0.5"><Star className="w-3 h-3 fill-amber-400 text-amber-400" />{t.rating}</span></div>
                 <div className="text-sm font-semibold mt-1">{formatINR(t.price)} <span className="text-xs text-muted-foreground font-normal">/person</span></div>
                 <div className="flex items-center gap-2 mt-2">
-                  <button onClick={() => setEditing(toDraft(t))} className="text-xs font-semibold text-brand-600 inline-flex items-center gap-1 hover:underline"><Pencil className="w-3 h-3" /> Edit</button>
+                  <button onClick={() => startEdit(t)} className="text-xs font-semibold text-brand-600 inline-flex items-center gap-1 hover:underline"><Pencil className="w-3 h-3" /> Edit</button>
                   <button onClick={() => toggleActive(t)} className="text-xs font-semibold text-muted-foreground inline-flex items-center gap-1 hover:text-foreground">{t.active ? <><EyeOff className="w-3 h-3" /> Hide</> : <><Eye className="w-3 h-3" /> Show</>}</button>
                   <button onClick={() => remove(t._id)} className="text-xs font-semibold text-red-600 inline-flex items-center gap-1 hover:underline"><Trash2 className="w-3 h-3" /> Delete</button>
                 </div>

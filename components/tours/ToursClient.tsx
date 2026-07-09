@@ -40,6 +40,11 @@ export function ToursClient({ tours, whatsapp, phoneE164 }: { tours: TourItem[];
                     alt={pkg.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    // Local defaults ('/images/…') get optimized; admin-provided
+                    // banners (data: URLs or pasted external URLs whose host isn't
+                    // in next.config remotePatterns) must render un-optimized or
+                    // next/image throws.
+                    unoptimized={!tourImage(pkg).startsWith('/')}
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />

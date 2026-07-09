@@ -25,7 +25,19 @@ export async function GET() {
       await TourPackage.insertMany(DEFAULT_TOURS);
       await markSeeded('toursSeeded');
     }
-    const items = await TourPackage.find({}).sort({ order: 1, createdAt: 1 }).lean();
+    // Exclude the (potentially large, base64) image from the list so the
+    // response stays small and bounded no matter how many banners are uploaded.
+    // The editor fetches the full record — including image — via GET [id].
+    const items = await TourPackage.aggregate([
+      { $sort: { order: 1, createdAt: 1 } },
+      {
+        $project: {
+          title: 1, duration: 1, price: 1, persons: 1, rating: 1, highlights: 1,
+          emoji: 1, intl: 1, order: 1, active: 1, createdAt: 1,
+          hasImage: { $gt: [{ $strLenCP: { $ifNull: ['$image', ''] } }, 0] },
+        },
+      },
+    ]);
     return NextResponse.json({ items: items.map((i) => ({ ...i, _id: String(i._id) })) });
   } catch (err) {
     console.error('Admin tours list failed:', err);
