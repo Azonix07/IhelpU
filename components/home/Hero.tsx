@@ -4,9 +4,11 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight, Phone, MessageCircle, CheckCircle2, Star, Shield, Plane, Building2, MapPin, Clock, Zap } from 'lucide-react';
 import { useTranslation } from '@/lib/i18n/context';
+import { useSettings } from '@/components/settings/SettingsProvider';
 
 export function Hero() {
   const { t } = useTranslation();
+  const s = useSettings();
 
   const trustPoints = [
     t('hero.noHidden'),
@@ -104,7 +106,7 @@ export function Hero() {
 
             {/* Big visible phone number */}
             <motion.a
-              href="tel:+917012317336"
+              href={`tel:${s.phoneE164}`}
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.6 }}
@@ -118,7 +120,7 @@ export function Hero() {
                   {t('common.callUsAnytime')}
                 </div>
                 <div className="phone-display text-[22px] sm:text-[28px] md:text-[32px] text-foreground group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                  +91 70123 17336
+                  {s.phoneDisplay}
                 </div>
               </div>
             </motion.a>
@@ -134,7 +136,7 @@ export function Hero() {
                 <ArrowRight className="w-5 h-5" />
               </Link>
               <a
-                href="https://wa.me/917012317336"
+                href={`https://wa.me/${s.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-success btn-lg"

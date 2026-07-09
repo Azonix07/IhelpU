@@ -2,13 +2,15 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, Inbox, MessageSquare, ArrowLeft, Shield } from 'lucide-react';
+import { LayoutDashboard, Inbox, MessageSquare, MapPinned, Settings2, ArrowLeft, Shield } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const links = [
   { href: '/admin', label: 'Overview', icon: LayoutDashboard, exact: true },
   { href: '/admin/requests', label: 'Requests', icon: Inbox },
   { href: '/admin/leads', label: 'Enquiries', icon: MessageSquare },
+  { href: '/admin/tours', label: 'Tour Packages', icon: MapPinned },
+  { href: '/admin/settings', label: 'Site Settings', icon: Settings2 },
 ];
 
 export function AdminSidebar({ adminName }: { adminName: string }) {

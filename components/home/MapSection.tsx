@@ -2,8 +2,11 @@
 
 import { motion } from 'framer-motion';
 import { Navigation, MapPin } from 'lucide-react';
+import { useSettings } from '@/components/settings/SettingsProvider';
 
 export function MapSection() {
+  const s = useSettings();
+  const coords = `${s.mapLat},${s.mapLng}`;
   return (
     <section className="pb-20 md:pb-24">
       <div className="container-x">
@@ -16,13 +19,13 @@ export function MapSection() {
         >
           <div className="relative">
             <iframe
-              src="https://maps.google.com/maps?q=10.228724,76.1988517&z=17&hl=en&output=embed"
+              src={`https://maps.google.com/maps?q=${coords}&z=17&hl=en&output=embed`}
               className="w-full h-[400px] md:h-[460px]"
               style={{ border: 0 }}
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="I Help You Online Kendram — Kodungallur"
+              title={`${s.businessName} — ${s.city}`}
             />
 
             {/* Floating info card */}
@@ -34,15 +37,15 @@ export function MapSection() {
                 <div>
                   <div className="text-[12px] font-bold uppercase tracking-wide text-warm-600 dark:text-warm-400">Our Shop</div>
                   <div className="font-display font-bold text-[16px] text-foreground leading-tight mt-0.5">
-                    I Help You Online Kendram
+                    {s.businessName}
                   </div>
                 </div>
               </div>
               <p className="text-[14px] text-muted-foreground leading-[1.55] mb-4">
-                Behind Panikers Hospital, Bypass Road, Kodungallur, Thrissur, Kerala 680664
+                {s.addressLine}
               </p>
               <a
-                href="https://www.google.com/maps/dir/?api=1&destination=10.228724,76.1988517"
+                href={`https://www.google.com/maps/dir/?api=1&destination=${coords}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary w-full"

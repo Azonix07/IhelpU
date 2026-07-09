@@ -8,6 +8,7 @@ import { Menu, X, Phone, MessageCircle, ChevronRight, MapPin, Clock, User, LogOu
 import { ThemeToggle } from './ThemeToggle';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { useTranslation } from '@/lib/i18n/context';
+import { useSettings } from '@/components/settings/SettingsProvider';
 import { useAuth } from '@/components/auth/SessionProvider';
 import { cn } from '@/lib/utils';
 
@@ -25,6 +26,7 @@ export function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const { t } = useTranslation();
+  const s = useSettings();
   const { user, logout } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -60,10 +62,10 @@ export function Header() {
         <div className="container-x flex items-center justify-between h-9">
           <div className="flex items-center gap-5">
             <a
-              href="tel:+917012317336"
+              href={`tel:${s.phoneE164}`}
               className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-warm-300 transition-colors"
             >
-              <Phone className="w-3.5 h-3.5" /> +91 70123 17336
+              <Phone className="w-3.5 h-3.5" /> {s.phoneDisplay}
             </a>
             <span className="hidden lg:inline-flex items-center gap-1.5 text-brand-200">
               <MapPin className="w-3.5 h-3.5" /> {t('common.kodungallur')}
@@ -153,7 +155,7 @@ export function Header() {
             <LanguageSwitcher variant="pill" className="hidden sm:inline-flex" />
             <ThemeToggle />
             <a
-              href="https://wa.me/917012317336"
+              href={`https://wa.me/${s.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden md:inline-flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white transition-all shadow-sm hover:shadow-md hover:scale-[1.04] active:scale-95"
@@ -300,10 +302,10 @@ export function Header() {
               </div>
 
               <div className="pt-3 mt-2 border-t border-border flex flex-col gap-2">
-                <a href="tel:+917012317336" className="btn-primary btn-lg w-full">
-                  <Phone className="w-5 h-5" /> {t('common.callUs')}: +91 70123 17336
+                <a href={`tel:${s.phoneE164}`} className="btn-primary btn-lg w-full">
+                  <Phone className="w-5 h-5" /> {t('common.callUs')}: {s.phoneDisplay}
                 </a>
-                <a href="https://wa.me/917012317336" className="btn-success btn-lg w-full">
+                <a href={`https://wa.me/${s.whatsapp}`} className="btn-success btn-lg w-full">
                   <MessageCircle className="w-5 h-5" /> {t('common.whatsappUs')}
                 </a>
               </div>

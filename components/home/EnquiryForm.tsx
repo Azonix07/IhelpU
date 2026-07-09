@@ -6,9 +6,11 @@ import { Send, Loader2, CheckCircle2, Phone, MessageCircle, MapPin, Clock } from
 import { toast } from 'sonner';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { useTranslation } from '@/lib/i18n/context';
+import { useSettings } from '@/components/settings/SettingsProvider';
 
 export function EnquiryForm() {
   const { t } = useTranslation();
+  const s = useSettings();
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
 
@@ -54,7 +56,7 @@ export function EnquiryForm() {
           {/* LEFT — Big contact cards */}
           <div className="lg:col-span-5 space-y-4">
             <motion.a
-              href="tel:+917012317336"
+              href={`tel:${s.phoneE164}`}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -69,14 +71,14 @@ export function EnquiryForm() {
                     {t('common.callUs')}
                   </div>
                   <div className="phone-display text-[22px] md:text-[24px] text-foreground leading-tight">
-                    +91 70123 17336
+                    {s.phoneDisplay}
                   </div>
                 </div>
               </div>
             </motion.a>
 
             <motion.a
-              href="https://wa.me/917012317336"
+              href={`https://wa.me/${s.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
               initial={{ opacity: 0, y: 16 }}

@@ -5,6 +5,7 @@ import { Providers } from '@/components/providers';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { AIChat } from '@/components/ai/AIChat';
+import { getSettings } from '@/lib/content';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -73,6 +74,10 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+// Render dynamically so edits made in the admin CMS (settings, tours,
+// announcement banner) appear live without a rebuild.
+export const dynamic = 'force-dynamic';
+
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#ffffff' },
@@ -80,7 +85,8 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const settings = await getSettings();
   return (
     <html
       lang="en"
@@ -94,10 +100,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'ProfessionalService',
-              name: 'I Help You Online Kendram',
+              name: settings.businessName,
               image: `${siteUrl}/images/hero-storefront.png`,
               url: siteUrl,
-              telephone: process.env.NEXT_PUBLIC_PHONE || '+91 70123 17336',
+              telephone: settings.phoneE164,
+              email: settings.email,
               priceRange: '₹₹',
               address: {
                 '@type': 'PostalAddress',
@@ -107,8 +114,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 postalCode: '680664',
                 addressCountry: 'IN',
               },
-              geo: { '@type': 'GeoCoordinates', latitude: 10.228724, longitude: 76.1988517 },
-              hasMap: 'https://maps.app.goo.gl/oyknczr5peabXHdz5',
+              geo: { '@type': 'GeoCoordinates', latitude: settings.mapLat, longitude: settings.mapLng },
+              hasMap: settings.mapLink,
               openingHoursSpecification: [
                 {
                   '@type': 'OpeningHoursSpecification',
@@ -117,12 +124,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   closes: '18:00',
                 },
               ],
-              aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '720' },
+              aggregateRating: { '@type': 'AggregateRating', ratingValue: settings.ratingValue, reviewCount: settings.reviewCount },
               areaServed: ['Kodungallur', 'Thrissur', 'Kerala'],
             }),
           }}
         />
-        <Providers>
+        {settings.announcementEnabled && settings.announcementText && (
+          <div className="bg-gradient-to-r from-brand-600 to-brand-700 text-white text-center text-sm font-medium px-4 py-2">
+            {settings.announcementLink ? (
+              <a href={settings.announcementLink} className="hover:underline">{settings.announcementText}</a>
+            ) : (
+              settings.announcementText
+            )}
+          </div>
+        )}
+        <Providers settings={settings}>
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />

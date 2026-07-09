@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, X, Send, Loader2, Bot, User, Phone, MessageCircle } from 'lucide-react';
 import { useTranslation } from '@/lib/i18n/context';
+import { useSettings } from '@/components/settings/SettingsProvider';
 import { cn } from '@/lib/utils';
 
 interface Message {
@@ -20,6 +21,7 @@ const SUGGESTIONS = [
 
 export function AIChat() {
   const { t, lang, mounted } = useTranslation();
+  const s = useSettings();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<Message[]>([]);
@@ -218,13 +220,13 @@ export function AIChat() {
             <div className="px-4 py-2 border-t border-border bg-muted/40">
               <div className="flex items-center gap-2 text-[12px]">
                 <a
-                  href="tel:+917012317336"
+                  href={`tel:${s.phoneE164}`}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 transition-colors font-bold"
                 >
                   <Phone className="w-3 h-3" /> {t('common.callNow')}
                 </a>
                 <a
-                  href="https://wa.me/917012317336"
+                  href={`https://wa.me/${s.whatsapp}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 transition-colors font-bold"

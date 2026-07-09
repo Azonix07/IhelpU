@@ -3,10 +3,17 @@
 import Link from 'next/link';
 import { Phone, Mail, MapPin, Clock, Facebook, Instagram, Youtube, ArrowRight, MessageCircle } from 'lucide-react';
 import { useTranslation } from '@/lib/i18n/context';
+import { useSettings } from '@/components/settings/SettingsProvider';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
 export function Footer() {
   const { t } = useTranslation();
+  const s = useSettings();
+  const socials = [
+    { Icon: Facebook, href: s.facebook, label: 'Facebook' },
+    { Icon: Instagram, href: s.instagram, label: 'Instagram' },
+    { Icon: Youtube, href: s.youtube, label: 'YouTube' },
+  ].filter((x) => x.href);
 
   const quickLinks = [
     { href: '/services', label: t('footer.allServices') },
@@ -46,11 +53,11 @@ export function Footer() {
               <p className="text-brand-200 text-[16px]">{t('footer.needHelpDesc')}</p>
             </div>
             <div className="flex flex-wrap gap-3 justify-center">
-              <a href="tel:+917012317336" className="btn-warm btn-lg">
+              <a href={`tel:${s.phoneE164}`} className="btn-warm btn-lg">
                 <Phone className="w-5 h-5" />
-                {t('common.callUs')}: +91 70123 17336
+                {t('common.callUs')}: {s.phoneDisplay}
               </a>
-              <a href="https://wa.me/917012317336" target="_blank" rel="noopener noreferrer" className="btn-success btn-lg">
+              <a href={`https://wa.me/${s.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn-success btn-lg">
                 <MessageCircle className="w-5 h-5" />
                 {t('common.whatsapp')}
               </a>
@@ -77,23 +84,23 @@ export function Footer() {
               <p className="text-[15px] text-brand-200 leading-[1.65] mb-6 max-w-sm">
                 {t('footer.aboutDesc')}
               </p>
-              <div className="flex gap-2 mb-6">
-                {[
-                  { Icon: Facebook, href: '#', label: 'Facebook' },
-                  { Icon: Instagram, href: '#', label: 'Instagram' },
-                  { Icon: Youtube, href: '#', label: 'YouTube' },
-                ].map(({ Icon, href, label }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    aria-label={label}
-                    title={label}
-                    className="w-10 h-10 rounded-xl bg-brand-900 hover:bg-warm-500 flex items-center justify-center transition-colors"
-                  >
-                    <Icon className="w-4 h-4 text-white" />
-                  </a>
-                ))}
-              </div>
+              {socials.length > 0 && (
+                <div className="flex gap-2 mb-6">
+                  {socials.map(({ Icon, href, label }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      title={label}
+                      className="w-10 h-10 rounded-xl bg-brand-900 hover:bg-warm-500 flex items-center justify-center transition-colors"
+                    >
+                      <Icon className="w-4 h-4 text-white" />
+                    </a>
+                  ))}
+                </div>
+              )}
               <LanguageSwitcher variant="pill" />
             </div>
 
@@ -132,31 +139,31 @@ export function Footer() {
                 <li className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 mt-0.5 text-warm-400 shrink-0" />
                   <span className="text-[14px] text-brand-200 leading-[1.55]">
-                    {t('common.addressFull')}
+                    {s.addressLine}
                   </span>
                 </li>
                 <li className="flex items-center gap-3">
                   <Phone className="w-5 h-5 text-warm-400 shrink-0" />
-                  <a href="tel:+917012317336" className="text-[15px] font-bold text-white hover:text-warm-400 transition-colors">
-                    +91 70123 17336
+                  <a href={`tel:${s.phoneE164}`} className="text-[15px] font-bold text-white hover:text-warm-400 transition-colors">
+                    {s.phoneDisplay}
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
                   <Mail className="w-5 h-5 text-warm-400 shrink-0" />
-                  <a href="mailto:ihelpyoukdr@gmail.com" className="text-[14px] text-brand-200 hover:text-white transition-colors">
-                    ihelpyoukdr@gmail.com
+                  <a href={`mailto:${s.email}`} className="text-[14px] text-brand-200 hover:text-white transition-colors">
+                    {s.email}
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
                   <Clock className="w-5 h-5 text-warm-400 shrink-0" />
-                  <span className="text-[14px] text-brand-200">{t('common.workingHours')}</span>
+                  <span className="text-[14px] text-brand-200">{s.hoursText}</span>
                 </li>
               </ul>
             </div>
           </div>
 
           <div className="mt-12 pt-6 border-t border-brand-800 flex flex-col md:flex-row items-center justify-between gap-3 text-[13px] text-brand-300">
-            <p>© {new Date().getFullYear()} I Help You Online Kendram. {t('footer.rights')}</p>
+            <p>© {new Date().getFullYear()} {s.businessName}. {t('footer.rights')}</p>
             <div className="flex gap-5">
               <Link href="/login" className="hover:text-white transition-colors">
                 {t('footer.adminLogin')}
